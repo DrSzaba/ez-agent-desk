@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EZAgent Desk - one Windows program for an independent real estate agent's whole business</title>
+<meta name="description" content="EZAgent Desk keeps an independent real estate agent's leads, listings, transactions, calendar, documents, commissions, expenses and marketing in one Windows program, stored on your own computer. Free demonstration. $29.99 one time for your own workspace.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EZAgent Desk - your entire real estate business in one Windows program">
+<meta property="og:description" content="Leads, listings, transactions, calendar, documents, commissions, expenses and marketing, stored on your own computer. Free demonstration. $29.99 one time.">
+<meta property="og:url" content="https://drszaba.github.io/ez-agent-desk/">
+<meta property="og:image" content="https://drszaba.github.io/ez-agent-desk/img/dashboard.jpg">
+<link rel="icon" href="img/icon.png">
+<style>
+  :root {
+    --navy:#0B1B45; --navy-2:#12296B; --blue:#1F5FD6; --blue-light:#E9F0FC;
+    --teal:#17B3B3; --green:#1FAE5B; --green-dark:#178A48; --mint:#2FD6A0;
+    --gold:#F2B01E; --gold-dark:#C98C06; --purple:#6D3BE0;
+    --bg:#F3F6FB; --card:#fff; --line:#DCE4F0; --text:#17233B; --muted:#586780;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  a { color:var(--blue); }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 20px; }
+  header { background:radial-gradient(1000px 520px at 50% 0%, var(--navy-2) 0%, var(--navy) 72%); color:#fff;
+           text-align:center; padding:46px 20px 56px; }
+  header img.icon { width:104px; height:104px; border-radius:22px; box-shadow:0 10px 30px rgba(0,0,0,.45); }
+  header h1 { font-size:46px; margin:16px 0 4px; letter-spacing:.5px; font-style:italic; }
+  header h1 span { color:var(--mint); }
+  header .tag { color:#BFE9DC; font-size:20px; margin:0 0 22px; }
+  header p.sub { max-width:700px; margin:0 auto 28px; font-size:18px; color:#D7E1F5; }
+  .btn { display:inline-block; padding:17px 30px; border-radius:10px; font-size:21px; font-weight:700;
+         text-decoration:none; color:#fff; margin:6px; transition:transform .1s, background .15s; }
+  .btn:hover { transform:translateY(-2px); }
+  .btn small { display:block; font-size:13px; font-weight:400; opacity:.92; }
+  .btn-dl { background:var(--green); } .btn-dl:hover { background:var(--green-dark); }
+  .btn-buy { background:var(--gold); color:#1B1400; } .btn-buy:hover { background:var(--gold-dark); }
+  .also { margin:12px 0 0; font-size:15px; color:#D7E1F5; }
+  .also a { color:#fff; }
+  .hero { max-width:1120px; margin:34px auto 0; padding:0 20px; }
+  .hero img { width:100%; border-radius:12px; border:1px solid #2A3F7A; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+  .hero p { color:#A9B9DA; font-size:13px; margin:8px 0 0; }
+  section { padding:44px 0; }
+  section.wrap { padding:44px 20px; }
+  h2 { color:var(--navy); font-size:30px; margin:0 0 18px; text-align:center; }
+  .lead { max-width:760px; margin:-6px auto 24px; text-align:center; color:var(--muted); font-size:17px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(290px,1fr)); gap:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 24px; border-top:5px solid var(--teal); }
+  .card.c2 { border-top-color:var(--blue); } .card.c3 { border-top-color:var(--gold); }
+  .card.c4 { border-top-color:var(--green); } .card.c5 { border-top-color:var(--purple); } .card.c6 { border-top-color:#E0563B; }
+  .card h3 { margin:0 0 8px; color:var(--navy); font-size:21px; }
+  .card p { margin:0; color:var(--muted); }
+  .shots { display:grid; grid-template-columns:repeat(auto-fit, minmax(310px,1fr)); gap:18px; }
+  .shots figure { margin:0; }
+  .shots img { width:100%; border-radius:10px; border:1px solid var(--line); box-shadow:0 10px 30px rgba(11,27,69,.18); }
+  .shots figcaption { color:var(--muted); font-size:14px; text-align:center; margin-top:6px; }
+  .small { text-align:center; color:var(--muted); font-size:14px; margin-top:14px; }
+  .band { background:var(--blue-light); }
+  .two { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:20px; max-width:860px; margin:0 auto 24px; }
+  .plan { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px 26px; }
+  .plan h3 { margin:0 0 4px; color:var(--navy); font-size:22px; }
+  .plan .price { font-size:30px; font-weight:800; color:var(--navy); margin:0 0 10px; }
+  .plan ul { margin:0; padding-left:20px; color:var(--text); }
+  .plan li { margin:7px 0; }
+  .center { text-align:center; }
+  .brief { display:grid; grid-template-columns:1fr minmax(280px,500px); gap:34px; align-items:center; }
+  .brief h2 { text-align:left; }
+  .brief p { font-size:17px; margin:0 0 14px; }
+  .brief figure { margin:0; }
+  .brief img { width:100%; border-radius:12px; border:1px solid var(--line); box-shadow:0 14px 40px rgba(11,27,69,.22); }
+  .brief figcaption { color:var(--muted); font-size:14px; text-align:center; margin-top:6px; }
+  @media (max-width:820px) { .brief { grid-template-columns:1fr; } .brief h2 { text-align:center; } }
+  .steps { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px 30px; max-width:780px; margin:0 auto; }
+  .steps ol, .steps ul { margin:0; padding-left:22px; font-size:17px; }
+  .steps li { margin:10px 0; }
+  .note { background:#FFF3D6; border-left:5px solid var(--gold); padding:14px 18px; border-radius:8px; margin-top:18px; }
+  .faq details { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 18px; margin:10px auto; max-width:780px; }
+  .faq summary { font-weight:700; cursor:pointer; color:var(--navy); font-size:17px; }
+  .faq p { margin:10px 0 2px; }
+  footer { background:var(--navy); color:#A9B9DA; text-align:center; padding:26px 20px; font-size:14px; }
+  footer a { color:#D7E1F5; }
+  @media (max-width:600px) { header h1 { font-size:34px; } .btn { font-size:18px; padding:15px 20px; display:block; } }
+</style>
+</head>
+<body>
+
+<header>
+  <img class="icon" src="img/icon.png" alt="EZAgent Desk icon">
+  <h1><span>EZ</span>Agent Desk</h1>
+  <p class="tag">Your entire real estate business. One application. One intelligent assistant.</p>
+  <p class="sub">Leads, listings, transactions, calendar, documents, commissions, expenses and marketing for an
+     independent real estate agent &mdash; in one Windows program, stored on your own computer.
+     No account, no subscription, no cloud.</p>
+  <a class="btn btn-dl" href="https://github.com/DrSzaba/ez-agent-desk/releases/download/v1.0.0/EZAgentDesk-Setup-1.0.0.exe">Download &mdash; free to try
+     <small>Version 1.0.0 &middot; 56 MB &middot; Windows 11 (64-bit)</small></a>
+  <a class="btn btn-buy" href="https://azagba4.gumroad.com/l/ezagentdesk" target="_blank" rel="noopener">Buy on Gumroad &mdash; $29.99
+     <small>One time &middot; licence key on your receipt</small></a>
+  <p class="also">The download includes a free demonstration with every feature. A licence key opens your own workspace.<br>
+     Prefer not to install? Get the <a href="https://github.com/DrSzaba/ez-agent-desk/releases/download/v1.0.0/EZAgentDesk-Portable-1.0.0.zip">portable zip</a> (78 MB) instead.</p>
+  <div class="hero">
+    <img src="img/dashboard.jpg" alt="EZAgent Desk dashboard: active leads, pending transactions, appointments, follow-ups, commission, this week's schedule and charts">
+    <p>The Dashboard, shown in the demonstration workspace. Every person, property and number in these pictures is fictional sample data.</p>
+  </div>
+</header>
+
+<section class="wrap">
+  <h2>Everything in one place</h2>
+  <p class="lead">Each property and each person is entered once and reused on every screen.</p>
+  <div class="grid">
+    <div class="card"><h3>Clients</h3>
+      <p>Leads in a pipeline you can drag between stages, duplicate detection, call and contact history, follow-ups
+      grouped into overdue, today and upcoming, vendors and other contacts, and import and export as spreadsheet files.
+      Opt-outs are respected everywhere.</p></div>
+    <div class="card c2"><h3>Properties and marketing</h3>
+      <p>One record per property with photos, price and status history. Listing descriptions and social posts in
+      English and Spanish, flyers with a QR code and ready-made social media pictures, built only from facts you have
+      verified, with a fair-housing wording check. Private notes and lockbox codes never reach a public document.</p></div>
+    <div class="card c3"><h3>Showings, open houses, CMA</h3>
+      <p>Schedule showings and collect feedback. Open-house visitor sign-in with consent, sign-in sheets and property
+      packets. A neighborhood guide and a market analysis from comparables you enter or import, each shown with its
+      source and date. Every result is labelled as an estimate, not an appraisal.</p></div>
+    <div class="card c4"><h3>Deals and documents</h3>
+      <p>Transactions with checklists, alerts and percent complete. Contract deadlines are yours to confirm against
+      the signed contract. Inspections and repair requests. A document store that reads PDF, Word and scanned pages
+      so you can search inside them, and signature tracking that shows who has signed. The program never signs for
+      anyone.</p></div>
+    <div class="card c5"><h3>Money</h3>
+      <p>Commission with your own rate, splits, cap and referral fees &mdash; no rate is ever assumed. Expenses with
+      receipts, where nothing is assumed deductible. Mileage log. Mortgage, seller net sheet with offer comparison,
+      and buyer cash-to-close estimates. Reports as PDF, spreadsheet and Excel files.</p></div>
+    <div class="card c6"><h3>Calendar and reminders</h3>
+      <p>Month, week, day and agenda views. Showings, inspections and closings appear on the calendar by themselves.
+      Reminders and Windows notifications while the program is open or sitting in the tray. Calendar files can be
+      imported and exported.</p></div>
+    <div class="card c5"><h3>EZAgent AI</h3>
+      <p>Ask about your own schedule, follow-ups and income; the built-in assistant answers from your records with no
+      AI service at all. For fuller answers you can add your own key from an AI provider. The assistant only
+      proposes: nothing is created or sent until you approve it. It is not a lawyer, lender, appraiser or tax adviser.</p></div>
+    <div class="card"><h3>Approvals and automations</h3>
+      <p>Anything that would leave the program &mdash; an email, a calendar entry, an upload, a text message &mdash;
+      waits for your yes and shows exactly what will be shared. Eleven ready-made routines, such as a morning briefing
+      and closing reminders, all switched off until you turn them on.</p></div>
+    <div class="card c2"><h3>Privacy and safety</h3>
+      <p>Your records live in a folder on your computer. Optional app password, database encryption, and
+      password-protected backup and restore. Keys for connected services are kept in Windows Credential Manager,
+      never in the database.</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap brief">
+    <div>
+      <h2>Start the day with a briefing</h2>
+      <p>One click gathers today's schedule, the follow-ups that are due, the deadlines coming up and what needs
+         your attention &mdash; straight from your own calendar, follow-up list and transaction checklists. It needs
+         no internet and no AI service.</p>
+      <p>Ask the built-in assistant the same kind of thing at any time: what is on my plate today, who should I
+         follow up with, what deadlines are coming up, how is my business doing this year.</p>
+      <p>Deadlines that you have not yet confirmed against the contract are marked as such, every time.</p>
+    </div>
+    <figure><img src="img/briefing.jpg" alt="Morning briefing: today's schedule, follow-ups due, critical deadlines and items needing attention" loading="lazy">
+      <figcaption>The morning briefing in the demonstration workspace</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>A closer look</h2>
+  <div class="shots">
+    <figure><img src="img/leads.jpg" alt="EZ Leads screen" loading="lazy"><figcaption>Leads: your pipeline, stage by stage</figcaption></figure>
+    <figure><img src="img/listings.jpg" alt="EZ Listings screen" loading="lazy"><figcaption>Listings: one record per property, reused everywhere</figcaption></figure>
+    <figure><img src="img/transactions.jpg" alt="EZ Transactions screen" loading="lazy"><figcaption>Transactions: checklists, alerts and deadlines you confirm</figcaption></figure>
+    <figure><img src="img/calendar.jpg" alt="EZ Calendar screen" loading="lazy"><figcaption>Calendar: showings, inspections and closings appear automatically</figcaption></figure>
+    <figure><img src="img/commission.jpg" alt="EZ Commission screen" loading="lazy"><figcaption>Commission: your rate, your splits, nothing assumed</figcaption></figure>
+    <figure><img src="img/marketing.jpg" alt="EZ Marketing screen" loading="lazy"><figcaption>Marketing: wording built only from verified facts</figcaption></figure>
+    <figure><img src="img/cma.jpg" alt="EZ CMA screen" loading="lazy"><figcaption>CMA: every comparable with its source and date</figcaption></figure>
+    <figure><img src="img/assistant.jpg" alt="EZAgent AI screen" loading="lazy"><figcaption>EZAgent AI: answers from your own records; it proposes, you approve</figcaption></figure>
+    <figure><img src="img/reports.jpg" alt="EZ Reports screen" loading="lazy"><figcaption>Reports: PDF, spreadsheet and Excel files</figcaption></figure>
+  </div>
+  <p class="small">All pictures show the demonstration workspace that comes with the program. Every person, property,
+     address and number in them is fictional.</p>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Free to try, one price to keep</h2>
+    <div class="two">
+      <div class="plan">
+        <h3>Demonstration</h3>
+        <p class="price">Free</p>
+        <ul>
+          <li>Every screen and every feature</li>
+          <li>Filled with fictional sample people, properties and numbers</li>
+          <li>No account and no time limit</li>
+          <li>Starts fresh each time the program starts, so nothing typed there is kept</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <h3>Your own workspace</h3>
+        <p class="price">$29.99 <span style="font-size:16px;font-weight:400;color:var(--muted)">one time</span></p>
+        <ul>
+          <li>Your own clients, properties, transactions and documents, kept on your computer</li>
+          <li>No subscription and no account</li>
+          <li>One licence key works on up to 5 of your own computers</li>
+          <li>Being offline never locks you out</li>
+        </ul>
+      </div>
+    </div>
+    <p class="center">
+      <a class="btn btn-dl" href="https://github.com/DrSzaba/ez-agent-desk/releases/download/v1.0.0/EZAgentDesk-Setup-1.0.0.exe">Download &mdash; free to try</a>
+      <a class="btn btn-buy" href="https://azagba4.gumroad.com/l/ezagentdesk" target="_blank" rel="noopener">Buy on Gumroad &mdash; $29.99</a>
+    </p>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>How to install</h2>
+  <div class="steps">
+    <ol>
+      <li>Click <b>Download</b> and run <b>EZAgentDesk-Setup-1.0.0.exe</b>. It installs for you alone and does not need
+          administrator rights. Everything the program needs is inside the setup.</li>
+      <li>Start <b>EZAgent Desk</b> from the Desktop or the Start menu. The welcome window asks for your business
+          details (optional) and how you like the screens.</li>
+      <li>Look around in the <b>demonstration workspace</b>. It is free and has every feature.</li>
+      <li>When you want to keep your own records, click <b>Buy on Gumroad</b>. Your Gumroad receipt has your licence key.</li>
+      <li>In the program choose <b>Switch to my own workspace</b> (or Settings &rarr; Licence), paste the key and click
+          <b>Activate</b>. You need to be online for that one step.</li>
+    </ol>
+    <div class="note"><b>Seeing a blue "Windows protected your PC" box?</b> That is Windows being careful with any
+      new program from a small maker; the setup is not digitally signed. Click <b>More info</b>, then <b>Run anyway</b>.</div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Good to know before you buy</h2>
+  <div class="steps">
+    <ul>
+      <li><b>It is an organizing and estimating tool.</b> It does not give legal, tax, lending or appraisal advice.
+          Every calculator result is an estimate, and contract deadlines must be confirmed by you.</li>
+      <li><b>It is for one agent on one Windows computer at a time.</b> There is no phone app, no web version and no
+          sharing between team members. Tested on Windows 11; built to run on Windows 10 as well, but not yet tested there.</li>
+      <li><b>It works only while the computer is on and the program is open</b> (it can stay in the tray). Reminders
+          and routines that were due while it was off run late, and say so.</li>
+      <li><b>Optional connections need your own account and some setup:</b> Gmail, Google Calendar, Google Drive,
+          Outlook, Microsoft Calendar, OneDrive, Dropbox, DocuSign, Twilio text messages, WordPress drafts, Google Maps
+          driving distance, your MLS (RESO Web API), a service address of your own, and an MCP server. Several of
+          these ask you to register your own access with the provider first, and some providers charge for use.
+          <b>These connections, and the optional AI providers, are new: they have been tested against simulated
+          services only, not yet against live accounts.</b> Everything else in the program works without them.</li>
+      <li><b>Not included:</b> QuickBooks, Adobe Acrobat Sign, and posting to Facebook, Instagram or LinkedIn. Email
+          connections send only; the program never reads your inbox.</li>
+      <li><b>Back up your work.</b> Your records are in a folder on your computer, and the program has a
+          password-protected backup. A forgotten backup password cannot be recovered by anyone.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap faq">
+  <h2>Questions</h2>
+  <details><summary>Is the demonstration really free?</summary><p>Yes. The download is free and the demonstration
+    workspace has every feature, with fictional sample data and no time limit. Without a licence key it starts fresh
+    each time the program starts, so it is for looking around, not for keeping records.</p></details>
+  <details><summary>What do I get for $29.99?</summary><p>A licence key that opens your own workspace, where your own
+    clients, properties, transactions and documents are kept. It is a one-time purchase with no subscription, and one
+    key works on up to 5 of your own computers.</p></details>
+  <details><summary>Where are my records kept?</summary><p>On your own computer. There is no EZAgent Desk account and
+    no cloud. Nothing leaves the program unless you connect a service yourself and approve the action.</p></details>
+  <details><summary>Does it need the internet?</summary><p>Not for everyday work. You need to be online once, when you
+    enter your licence key. After that the program quietly checks the licence about once a week when it can; being
+    offline never locks anything. The optional connections and AI providers need the internet when you use them.</p></details>
+  <details><summary>What is sent when my licence key is checked?</summary><p>Only the licence key and which product it
+    is for, to Gumroad. Nothing about you, your clients or your business is sent.</p></details>
+  <details><summary>Does the assistant cost extra?</summary><p>The built-in assistant answers everyday questions about
+    your schedule, follow-ups and income without any AI service and at no cost. If you add your own key from an AI
+    provider for fuller answers, that provider bills you; you can set a monthly spending limit in the program, and
+    client phone numbers, emails and notes are masked unless you allow them to be sent.</p></details>
+  <details><summary>I got a new computer</summary><p>Install the program there and enter the same key. To move your
+    records, make a backup on the old computer and restore it on the new one. If you have used all 5 computers, reply
+    to your Gumroad receipt and ask for the count to be reset.</p></details>
+  <details><summary>I lost my licence key</summary><p>It is on your Gumroad receipt email, and in your Gumroad library
+    at gumroad.com/library.</p></details>
+  <details><summary>Does it work on a Mac, a phone or a tablet?</summary><p>No &mdash; it is a Windows program
+    (64-bit).</p></details>
+  <details><summary>Something went wrong &mdash; how do I get help?</summary><p>The user guide is in the program's
+    <b>docs</b> folder. For help with a purchase or a problem, reply to your Gumroad receipt email and describe what
+    happened.</p></details>
+</section>
+
+<footer>
+  <div class="wrap">
+    EZAgent Desk 1.0.0 &middot; an EZ app by Dr. Szaba &middot;
+    <a href="https://github.com/DrSzaba/ez-agent-desk/releases" target="_blank" rel="noopener">All versions</a> &middot;
+    <a href="https://azagba4.gumroad.com/l/ezagentdesk" target="_blank" rel="noopener">Buy on Gumroad</a><br>
+    Names of other products and services belong to their owners; EZAgent Desk is not affiliated with or endorsed by them.
+    Open-source components are listed in the notices that come with the program. &copy; 2026 Dr. Szaba.
+  </div>
+</footer>
+
+</body>
+</html>
